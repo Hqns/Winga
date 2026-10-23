@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Wingman OS no 2f</title>
+    <meta name="description" content="Modern relationship intelligence console with liquid glassmorphic architecture." />
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-primary: #07090e;
+        --bg-surface: rgba(255, 255, 255, 0.04);
+        --bg-elevated: rgba(255, 255, 255, 0.08);
+        --bg-hover: rgba(255, 255, 255, 0.12);
+        --border-glass: rgba(255, 255, 255, 0.12);
+        --border-glass-hover: rgba(255, 255, 255, 0.22);
+        --accent-primary: #38bdf8;
+        --accent-glow: rgba(56, 189, 248, 0.35);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        margin: 0;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Liquid Glass Utility Classes */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+      }
+
+      .glass-card-elevated {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .glass-input {
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.4), inset -1px -1px 2px rgba(255, 255, 255, 0.05);
+        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .glass-input:focus {
+        border-color: rgba(56, 189, 248, 0.6);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.25), inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+      }
+
+      .glass-button-primary {
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.9) 0%, rgba(14, 165, 233, 0.95) 100%);
+        box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .glass-button-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 25px rgba(56, 189, 248, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      }
+
+      .glass-button-primary:active {
+        transform: translateY(0);
+      }
+
+      /* Float animations for ambient orbs */
+      @keyframes floatSlow {
+        0%, 100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(40px, -30px) scale(1.08);
+        }
+      }
+
+      @keyframes floatReverse {
+        0%, 100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(-35px, 35px) scale(0.95);
+        }
+      }
+
+      @keyframes pulseGentle {
+        0%, 100% {
+          opacity: 0.45;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.65;
+          transform: scale(1.05);
+        }
+      }
+
+      .animate-float-slow {
+        animation: floatSlow 18s ease-in-out infinite;
+      }
+
+      .animate-float-reverse {
+        animation: floatReverse 22s ease-in-out infinite;
+      }
+
+      .animate-pulse-gentle {
+        animation: pulseGentle 14s ease-in-out infinite;
+      }
+
+      /* Sleek Glass Scrollbars */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      *:focus-visible {
+        outline: 2px solid rgba(56, 189, 248, 0.6);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

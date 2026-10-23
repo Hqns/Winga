@@ -1,0 +1,11 @@
+{
+  "name": "AI Wingman OS no 2f",
+  "description": "A private, intelligent relationship companion. Master of street slang (Sheng/Kiswahili) and strategic advice.",
+  "requestFramePermissions": [
+    "microphone",
+    "clipboard-read"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and settings stored per authenticated user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owner"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email of the user"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["midnight", "lust", "neon", "stealth", "cyberpunk", "glassmorphism"]
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Tactical relationship contact / operative dossier",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "suggestion": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "peakHours": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "number"
+        }
+      },
+      "required": ["userId", "name"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile and preference configuration"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": "Contact",
+      "description": "Dossiers and contacts managed by the authenticated operative"
+    }
+  }
+}

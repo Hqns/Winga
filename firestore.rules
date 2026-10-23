@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Catch-All Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // User Profile
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create, update: if isOwner(userId) && isValidId(userId);
+      allow delete: if false;
+
+      // Contacts
+      match /contacts/{contactId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(contactId) &&
+                         request.resource.data.name is string &&
+                         request.resource.data.name.size() > 0 &&
+                         request.resource.data.name.size() <= 100;
+        allow update: if isOwner(userId) && isValidId(contactId) &&
+                         request.resource.data.name is string &&
+                         request.resource.data.name.size() <= 100;
+        allow delete: if isOwner(userId) && isValidId(contactId);
+
+        // Nested Messages
+        match /messages/{messageId} {
+          allow get, list, create, update, delete: if isOwner(userId) && isValidId(messageId);
+        }
+
+        // Nested Analyses (Psychology Profiles)
+        match /analyses/{analysisId} {
+          allow get, list, create, delete: if isOwner(userId) && isValidId(analysisId);
+        }
+
+        // Nested Predictions
+        match /predictions/{predictionId} {
+          allow get, list, create, delete: if isOwner(userId) && isValidId(predictionId);
+        }
+      }
+
+      // Reminders
+      match /reminders/{reminderId} {
+        allow get, list, create, update, delete: if isOwner(userId) && isValidId(reminderId);
+      }
+
+      // Journal
+      match /journal/{entryId} {
+        allow get, list, create, update, delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      // Playbooks
+      match /playbooks/{playbookId} {
+        allow get, list, create, update, delete: if isOwner(userId) && isValidId(playbookId);
+      }
+
+      // Usage Counters
+      match /usage/{dateId} {
+        allow get, create, update: if isOwner(userId) && isValidId(dateId);
+        allow delete: if false;
+      }
+
+      // Advice Cache
+      match /adviceCache/{cacheHash} {
+        allow get, create, update: if isOwner(userId) && isValidId(cacheHash);
+        allow delete: if false;
+      }
+
+      // Execution Logs
+      match /logs/{logId} {
+        allow get, create: if isOwner(userId) && isValidId(logId);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
